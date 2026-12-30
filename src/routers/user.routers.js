@@ -25,7 +25,7 @@ router.route("/forget-password").post(changePassword);
 router.route("/verify-otp").post(verifyForgotPasswordOtp);
 router.route("/reset-password").post(resetPassword);
 router.route("/current-user").get(VerifyAuth, getCurrentUser);
-router.route("/deleteUser/:id").delete(deleteUser);
+router.route("/deleteUser/:id").delete(VerifyAuth, deleteUser);
 router.route("/admin").get(VerifyAuth, getAllUser);
 
 export default router

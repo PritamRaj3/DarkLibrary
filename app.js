@@ -47,10 +47,12 @@ App.use((err, req, res, next) => {
 // routes import
 import userRoutes from './src/routers/user.routers.js';
 import libraryRoutes from "./src/routers/library.router.js";
+import { bookSeat } from './src/controllers/bookController.js';
 
 //  routes Decelration
 App.use("/api/v1/user", userRoutes);
 App.use("/dark/library", libraryRoutes);
+App.use("dark/book",bookSeat);
 
 
 App.use((err, req, res, next) => {

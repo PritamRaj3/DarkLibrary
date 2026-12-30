@@ -9,7 +9,7 @@ const bookSeatsModalSchema = new Schema({
     status: {
         type: String,
     },
-    libaray: { type: Schema.Types.ObjectId, ref: "library" },
+    libarayID: { type: Schema.Types.ObjectId, ref: "library" },
 
     timing:{
         type: Number
