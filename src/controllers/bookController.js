@@ -1,5 +1,5 @@
-import { apiError } from "../utility/apiError";
-import { asyncHandler } from "../utility/asyncHandler"
+import { apiError } from "../utility/apiError.js";
+import { asyncHandler } from "../utility/asyncHandler.js"
 
 const bookSeat= asyncHandler(async(req,res)=>{
     const {userName, } = req.user;

@@ -8,7 +8,7 @@ import cors from "cors";
 
 const App = express();
 
-const allowedOrigin = ["http://localhost:4000"];
+const allowedOrigin = ["http://localhost:4000", ""];
 
 
 App.use(cors({

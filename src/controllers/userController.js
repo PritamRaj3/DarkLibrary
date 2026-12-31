@@ -89,7 +89,7 @@ const loginUser = asyncHandler(async (req, res) => {
             sameSite: "none"
         };
 
-        return res.status(200).cookie("accesToken", accessToken, option).cookie("refreshToken", refreshToken, option).json(
+        return res.status(200).cookie("accessToken", accessToken, option).cookie("refreshToken", refreshToken, option).json(
             new apiResponse(200, "User login succesfull", { accessToken, refreshToken, user: logedUser })
         )
 
@@ -276,7 +276,7 @@ const getAllUser = asyncHandler(async (req, res) => {
 
     let userName = req.user.userName;
 
-    if (!(userName === "darkAdmin")) {
+    if (!(userName === "darkadmin")) {
         throw new apiError(433, "Yor not access")
 
     } else {

@@ -7,9 +7,16 @@ import { asyncHandler } from "../utility/asyncHandler.js";
 export const VerifyAuth = asyncHandler(async (req, res, next) => {
     try {
 
-        let Token = req.cookies?.accessToken || req.header("Authorizzation")?.replace("Bearer", "");
+        let Token = req.cookies?.accesstoken || req.header("Authorization")?.replace("Bearer", "");
 
-        if (!Token) { throw new apiError(420, "Unauthorized Request") }
+        console.log(Token);
+        console.log("Cookie Token:", req.cookies?.accesstoken);
+        console.log("Auth Header:", req.header("Authorization"));
+        console.log("Secret Exists:", !!process.env.ACCESS_TOKEN_SECRET);
+
+        if (!Token) {
+            throw new apiError(420, "Unauthorized Request")
+        }
 
         const DecodeToken = JWT.verify(Token, process.env.ACCESS_TOKEN_SECRET);
 
